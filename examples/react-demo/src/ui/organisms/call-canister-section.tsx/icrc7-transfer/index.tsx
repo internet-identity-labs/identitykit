@@ -10,26 +10,7 @@ import { useFormik } from "formik"
 import { Form, FormValues } from "./form"
 import { ICRC7_COLLECTION_CANISTER_ID, MOCKED_SIGNER_MAIN_ACCOUNT } from "../../../../constants"
 import { uint8ArrayToBase64 } from "@dfinity/utils"
-import { textToBytes } from "../../../../utils"
-
-const tokenIdsValidation = () =>
-  yup
-    .string()
-    .required("field is required")
-    .test("token_ids", "must be one or more whole numbers, e.g. 9 or 9, 10", (value) => {
-      if (!value) return false
-      try {
-        const ids = value.split(",").map((s) => s.trim())
-        if (ids.length === 0) return false
-        return ids.every((id) => {
-          const n = BigInt(id)
-          IDL.encode([IDL.Nat], [n])
-          return true
-        })
-      } catch {
-        return false
-      }
-    })
+import { textToBytes, tokenIdsValidation } from "../../../../utils"
 
 const schema = yup
   .object({

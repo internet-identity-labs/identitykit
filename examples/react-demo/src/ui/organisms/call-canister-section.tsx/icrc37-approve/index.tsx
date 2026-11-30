@@ -1,5 +1,5 @@
 import { Section } from "../section"
-import { idlFactory as icrc7IDL } from "../../../../idl/icrc7"
+import { idlFactory as icrc37IDL } from "../../../../idl/icrc37"
 import { Principal } from "@icp-sdk/core/principal"
 import { useAuth } from "@nfid/identitykit/react"
 import { CallCanisterMethod } from "../constants"
@@ -10,26 +10,7 @@ import { useFormik } from "formik"
 import { Form, FormValues } from "./form"
 import { ICRC7_COLLECTION_CANISTER_ID, ICRC1_ORACLE_CANISTER_ID } from "../../../../constants"
 import { uint8ArrayToBase64 } from "@dfinity/utils"
-import { textToBytes } from "../../../../utils"
-
-const tokenIdsValidation = () =>
-  yup
-    .string()
-    .required("field is required")
-    .test("token_ids", "must be one or more whole numbers, e.g. 1 or 1, 2", (value) => {
-      if (!value) return false
-      try {
-        const ids = value.split(",").map((s) => s.trim())
-        if (ids.length === 0) return false
-        return ids.every((id) => {
-          const n = BigInt(id)
-          IDL.encode([IDL.Nat], [n])
-          return true
-        })
-      } catch {
-        return false
-      }
-    })
+import { textToBytes, tokenIdsValidation } from "../../../../utils"
 
 const schema = yup
   .object({
@@ -46,7 +27,7 @@ const schema = yup
         try {
           const n = BigInt(value)
           if (n <= 0) return false
-          IDL.encode([IDL.Nat], [n])
+          IDL.encode([IDL.Nat64], [n])
           return true
         } catch {
           return false
@@ -113,7 +94,7 @@ export function Icrc37Approve({ className }: { className?: string }) {
     },
   }))
 
-  const service = icrc7IDL({ IDL })
+  const service = icrc37IDL({ IDL })
   const [, approveIDL] = service._fields.find(
     ([methodName]: [string]) => methodName === CallCanisterMethod.icrc37_approve_tokens
   )
@@ -140,7 +121,7 @@ export function Icrc37Approve({ className }: { className?: string }) {
       onReset={() => setValues(initialValues)}
       submitDisabled={!isFormValid}
       form={<Form values={values} errors={errors} onChange={handleChange} onBlur={handleBlur} />}
-      canisterIDL={icrc7IDL}
+      canisterIDL={icrc37IDL}
       actorArgs={actorArgs}
       codeSnippet={`const agent = useAgent()
 
