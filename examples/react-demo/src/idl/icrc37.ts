@@ -25,7 +25,7 @@ export const idlFactory = ({ IDL }) => {
     GenericError: IDL.Record({ error_code: IDL.Nat, message: IDL.Text }),
     GenericBatchError: IDL.Record({ error_code: IDL.Nat, message: IDL.Text }),
   })
-  const ApproveTokenResult = IDL.Variant({ Ok: IDL.Nat, Err: ApproveTokenError })
+  const ApproveTokenResult = IDL.Variant({ Ok: IDL.Vec(IDL.Nat), Err: ApproveTokenError })
   return IDL.Service({
     icrc37_approve_tokens: IDL.Func([IDL.Vec(ApproveTokenArg)], [ApproveTokenResult], []),
   })
