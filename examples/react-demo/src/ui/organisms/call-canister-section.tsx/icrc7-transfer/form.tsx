@@ -24,7 +24,7 @@ export function Form({
 } & Pick<HTMLAttributes<HTMLInputElement>, "onChange" | "onBlur">) {
   return (
     <form>
-      <p className="text-slate-500 dark:text-zinc-500 font-semibold mb-1">Canister ID</p>
+      <p className="mb-1 font-semibold text-slate-500 dark:text-zinc-500">Canister ID</p>
       <FormGroup error={errors.canister_id}>
         <Input
           name="canister_id"
@@ -34,9 +34,9 @@ export function Form({
           onBlur={onBlur}
         />
       </FormGroup>
-      <p className="text-slate-500 dark:text-zinc-500 font-semibold mb-1">Arguments</p>
+      <p className="mb-1 font-semibold text-slate-500 dark:text-zinc-500">Arguments</p>
       <FormGroup error={errors.token_ids}>
-        <Label>token_ids (e.g. "9" or "9, 10")</Label>
+        <Label>token_ids (e.g. "1" or "1, 2")</Label>
         <Input
           name="token_ids"
           inputMode="text"

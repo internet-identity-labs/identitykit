@@ -27,10 +27,6 @@ export const idlFactory = ({ IDL }) => {
   })
   const ApproveTokenResult = IDL.Variant({ Ok: IDL.Nat, Err: ApproveTokenError })
   return IDL.Service({
-    icrc37_approve_tokens: IDL.Func(
-      [IDL.Vec(ApproveTokenArg)],
-      [IDL.Vec(IDL.Opt(ApproveTokenResult))],
-      []
-    ),
+    icrc37_approve_tokens: IDL.Func([IDL.Vec(ApproveTokenArg)], [ApproveTokenResult], []),
   })
 }
