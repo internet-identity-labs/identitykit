@@ -15,7 +15,7 @@ export const tokenIdsValidation = () =>
         return ids.every((id) => {
           if (!/^\d+$/.test(id)) return false
           const n = BigInt(id)
-          IDL.encode([IDL.Nat64], [n])
+          IDL.encode([IDL.Nat], [n])
           return true
         })
       } catch {
