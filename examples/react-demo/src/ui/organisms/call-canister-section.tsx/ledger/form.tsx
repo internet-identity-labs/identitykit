@@ -27,7 +27,7 @@ export function Form({
     <form>
       <p className="text-slate-500 dark:text-zinc-500 font-semibold mb-1">Arguments</p>
       <FormGroup error={errors.to_principal}>
-        <Label>to (principal)</Label>
+        <Label required>to (principal)</Label>
         <Input
           name="to_principal"
           invalid={!!errors.to_principal}
@@ -47,7 +47,7 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.amount}>
-        <Label>amount</Label>
+        <Label required>amount</Label>
         <Input
           name="amount"
           inputMode="numeric"
@@ -58,7 +58,7 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.fee}>
-        <Label>fee</Label>
+        <Label required>fee</Label>
         <Input
           name="fee"
           inputMode="numeric"
@@ -69,7 +69,7 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.memo}>
-        <Label>memo</Label>
+        <Label required>memo</Label>
         <Input
           name="memo"
           inputMode="numeric"
