@@ -7,7 +7,6 @@ on:
       - main
     paths:
       - "examples/react-demo/**"
-      - "examples/react-dapp/**"
       - "examples/react-signer/**"
       - "packages/identitykit/**"
       - "landing/**"
