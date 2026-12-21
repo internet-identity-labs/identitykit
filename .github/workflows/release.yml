@@ -307,7 +307,7 @@ jobs:
         fi
 
         if [ "${FORCE_DEPLOY}" == 'true' ]; then
-          FORCE="--yes"
+          FORCE="--yes --upgrade-unchanged"
         fi
 
         dfx identity use "${ID_NAME}"
