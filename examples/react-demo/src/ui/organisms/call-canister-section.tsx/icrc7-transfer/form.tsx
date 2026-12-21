@@ -36,9 +36,10 @@ export function Form({
       </FormGroup>
       <p className="mb-1 font-semibold text-slate-500 dark:text-zinc-500">Arguments</p>
       <FormGroup error={errors.token_ids}>
-        <Label>token_ids (e.g. "1" or "1, 2")</Label>
+        <Label required>token_ids (e.g. "1" or "1, 2")</Label>
         <Input
           name="token_ids"
+          aria-required
           inputMode="text"
           invalid={!!errors.token_ids}
           value={values.token_ids}
@@ -47,9 +48,10 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.to_principal}>
-        <Label>to (principal)</Label>
+        <Label required>to (principal)</Label>
         <Input
           name="to_principal"
+          aria-required
           invalid={!!errors.to_principal}
           value={values.to_principal}
           onChange={onChange}

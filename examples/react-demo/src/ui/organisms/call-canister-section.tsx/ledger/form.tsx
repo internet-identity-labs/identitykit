@@ -30,6 +30,7 @@ export function Form({
         <Label required>to (principal)</Label>
         <Input
           name="to_principal"
+          aria-required
           invalid={!!errors.to_principal}
           value={values.to_principal}
           onChange={onChange}
@@ -50,6 +51,7 @@ export function Form({
         <Label required>amount</Label>
         <Input
           name="amount"
+          aria-required
           inputMode="numeric"
           invalid={!!errors.amount}
           value={values.amount}
@@ -61,6 +63,7 @@ export function Form({
         <Label required>fee</Label>
         <Input
           name="fee"
+          aria-required
           inputMode="numeric"
           invalid={!!errors.fee}
           value={values.fee}
@@ -72,6 +75,7 @@ export function Form({
         <Label required>memo</Label>
         <Input
           name="memo"
+          aria-required
           inputMode="numeric"
           invalid={!!errors.memo}
           value={values.memo}
