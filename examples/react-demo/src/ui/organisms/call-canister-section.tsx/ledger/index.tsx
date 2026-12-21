@@ -12,6 +12,7 @@ import { Principal } from "@icp-sdk/core/principal"
 
 import * as yup from "yup"
 import {
+  icpMemoValidation,
   numberValidation,
   principalValidation,
   subAccountValidation,
@@ -23,7 +24,7 @@ const schema = yup
     to_subaccount: subAccountValidation(),
     fee: numberValidation().required("field is required"),
     amount: numberValidation().required("field is required"),
-    memo: numberValidation().required("field is required"),
+    memo: icpMemoValidation().required("field is required"),
     from_subaccount: subAccountValidation(),
     created_at_time: numberValidation(),
   })

@@ -42,7 +42,7 @@ Function to trigger will open connect wallet modal wihout `signerIdOrUrl` provid
 if signers includes one with provided id or provided value is valid signer url.
 
 <Callout type="warning" emoji="⚠️">
-  Function will throw `Error("Identitykit is not initialized yet"){:typescript}` until identitykit <a href="/hooks/useIdentityKit#isinitializing"><strong>initializes</strong></a>, so make sure you disable your connect button in these cases. In case of a connection failure, it will throw an error with an appropriate reason only if <a href="/getting-started/connect-wallet">onConnectFailure</a> was not provided.
+  Function will throw `Error("Identitykit is not initialized yet"){:typescript}` until identitykit [**initializes**](/hooks/useIdentityKit#isinitializing), so make sure you disable your connect button in these cases. In case of a connection failure, it will throw an error with an appropriate reason only if [onConnectFailure](/getting-started/connect-wallet) was not provided.
 </Callout>
 
 ### disconnect

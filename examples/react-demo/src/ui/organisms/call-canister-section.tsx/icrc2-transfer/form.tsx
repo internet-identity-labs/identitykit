@@ -40,9 +40,10 @@ export function Form({
       </FormGroup>
       <p className="text-slate-500 dark:text-zinc-500 font-semibold mb-1">Arguments</p>
       <FormGroup error={errors.from_principal}>
-        <Label>from (principal)</Label>
+        <Label required>from (principal)</Label>
         <Input
           name="from_principal"
+          aria-required
           invalid={!!errors.from_principal}
           value={values.from_principal}
           onChange={onChange}
@@ -60,9 +61,10 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.to_principal}>
-        <Label>to (principal)</Label>
+        <Label required>to (principal)</Label>
         <Input
           name="to_principal"
+          aria-required
           invalid={!!errors.to_principal}
           value={values.to_principal}
           onChange={onChange}
@@ -90,9 +92,10 @@ export function Form({
         />
       </FormGroup>
       <FormGroup error={errors.amount}>
-        <Label>amount</Label>
+        <Label required>amount</Label>
         <Input
           name="amount"
+          aria-required
           inputMode="numeric"
           invalid={!!errors.amount}
           value={values.amount}

@@ -11,15 +11,15 @@ export class RequestParametersBuilder {
   ) {}
 
   get canisterID_field() {
-    return this.page.locator(`#${this.method()}_args #canister_id`)
+    return this.page.locator(`#${this.method()}_args [name="canister_id"]`)
   }
 
   get amount_field() {
-    return this.page.locator(`#${this.method()}_args #amount`)
+    return this.page.locator(`#${this.method()}_args [name="amount"]`)
   }
 
   get toPrincipal_field() {
-    return this.page.locator(`#${this.method()}_args #to_principal`)
+    return this.page.locator(`#${this.method()}_args [name="to_principal"]`)
   }
 
   setAmount(amount: string) {

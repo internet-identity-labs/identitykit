@@ -53,6 +53,15 @@ export const numberValidation = () =>
     }
   })
 
+const MAX_NAT64 = BigInt("18446744073709551615")
+
+export const icpMemoValidation = () =>
+  yup.string().test("icp-memo", `must be a whole number from 0 to ${MAX_NAT64}`, (value) => {
+    if (!value) return true
+    if (!/^\d+$/.test(value)) return false
+    return BigInt(value) <= MAX_NAT64
+  })
+
 export const memoValidation = () =>
   yup.string().test("memo", "must be at most 32 bytes when UTF-8 encoded", (value) => {
     if (!value) return true
