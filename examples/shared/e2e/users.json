@@ -422,12 +422,7 @@
       ]
     },
     "wallet": {
-      "publicPrincipal": "vhoq4-7wftz-3zs5e-b4h4j-zndq4-33fyd-dtrm5-dvrwk-urx4z-a3ifp-hae",
-      "anonymous": {
-        "localhost:3001": {
-          "delegationPublicKey": "MDwwDAYKKwYBBAGDuEMBAgMsAAoAAAAAAUBVdgEBFkTcimtkjzPwSdWUDkXO8A5SvkljXpgESY3NEFVFnW0="
-        }
-      }
+      "publicPrincipal": "vhoq4-7wftz-3zs5e-b4h4j-zndq4-33fyd-dtrm5-dvrwk-urx4z-a3ifp-hae"
     }
   },
   {

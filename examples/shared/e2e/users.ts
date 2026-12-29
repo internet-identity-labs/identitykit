@@ -13,8 +13,6 @@ export type AuthState = {
 type AnonymousProfile = {
   /** Principal of the "application-specific address" for this dapp origin. */
   principal?: string
-  /** Root public key of the anonymous ICRC-34 delegation chain for this origin. */
-  delegationPublicKey?: string
 }
 
 export type TestUser = {
@@ -79,14 +77,5 @@ export class NfidwTestUser {
     if (!principal)
       throw new Error(`users.json: ${this.anchor} has no wallet.anonymous["${dappHost}"].principal`)
     return principal
-  }
-
-  anonymousDelegationPublicKey(dappHost: string): string {
-    const key = this.user.wallet?.anonymous?.[dappHost]?.delegationPublicKey
-    if (!key)
-      throw new Error(
-        `users.json: ${this.anchor} has no wallet.anonymous["${dappHost}"].delegationPublicKey`
-      )
-    return key
   }
 }

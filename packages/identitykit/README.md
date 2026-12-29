@@ -140,5 +140,3 @@ For full documentation, visit https://qzjsg-qiaaa-aaaam-acupa-cai.icp0.io/docs.
 Here is a short list of live IdentityKit implementations:
 
 - [Demo App](https://qzjsg-qiaaa-aaaam-acupa-cai.icp0.io/demo)
-- [ICRC Standards Implementation](https://qzjsg-qiaaa-aaaam-acupa-cai.icp0.io/standards) (view
-  low-level ICRC standards implementations)

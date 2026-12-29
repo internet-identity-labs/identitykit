@@ -1,7 +1,7 @@
 # Shared e2e helpers
 
-Playwright helpers used by both `examples/react-dapp` and `examples/react-demo`. Imported by
-relative path (this folder is not a workspace package).
+Playwright helpers used by `examples/react-demo`. Imported by relative path (this folder is not a
+workspace package).
 
 | File                  | What it does                                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------------- |
@@ -10,8 +10,8 @@ relative path (this folder is not a workspace package).
 | `users.ts`            | Typed access to `users.json` (`NfidwTestUser`), authstate expiry                                |
 | `accounts-service.ts` | Logs the NFID page in via `window.setAuthState`, bounded to 30 s, fails on an expired authstate |
 | `signer-popup.ts`     | `clickInSignerPopup`: clicks in the NFID popup, fails right away on a signer error              |
-| `codemirror.ts`       | Reads/writes the playground's CodeMirror editors through the editor state                       |
-| `ledger.ts`           | Balance precheck (`assertLedgerBalance`) and ICRC-1 transfer argument encoding                  |
+| `codemirror.ts`       | Reads the playground's CodeMirror editors through the editor state                              |
+| `ledger.ts`           | Balance precheck (`assertLedgerBalance`)                                                        |
 | `helpers.ts`          | `waitUntil`, `waitForPopup`, `waitForLoaderDisappear`                                           |
 
 ## Rotating the NFIDW test account
@@ -19,8 +19,8 @@ relative path (this folder is not a workspace package).
 1. Add the new account to `users.json`, including `wallet.publicPrincipal` and the per-host
    `wallet.anonymous` values the suites assert on.
 2. Point the suite at it: `NFIDW_USER` in `<example>/tests/helpers/test-user.ts`.
-3. Fund the public wallet: react-dapp needs NFIDW (each run spends ledger fees), react-demo needs
-   ICP. Tests that spend funds check the balance first and name the account to top up.
+3. Fund the public wallet: react-demo needs ICP. Tests that spend funds check the balance first and
+   name the account to top up.
 
 `authstate` is a delegation from the account's recovery-phrase key and expires; the tests refuse to
 start with one that expires within an hour. Regenerate it from the `seed`.

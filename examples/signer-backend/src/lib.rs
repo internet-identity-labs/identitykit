@@ -13,7 +13,6 @@ mod types;
 #[update]
 fn icrc28_trusted_origins() -> Icrc28TrustedOriginsResponse {
     let trusted_origins = vec![
-        String::from("http://localhost:3001"),
         String::from("http://localhost:3002"),
         String::from("https://identitykit.xyz"),
         String::from("https://dev.identitykit.xyz"),
